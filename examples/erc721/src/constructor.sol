@@ -14,16 +14,9 @@ contract Erc721Example {
     uint256[] private _allTokens;
     mapping(uint256 tokenId => uint256) private _allTokensIndex;
 
-    string private _name;
-    string private _symbol;
-
     bool _paused;
 
-    mapping(uint256 => string) _tokenUris;
-
-    constructor(string memory name_, string memory symbol_) {
-        _name = name_;
-        _symbol = symbol_;
+    constructor() {
         _paused = false;
     }
 }
