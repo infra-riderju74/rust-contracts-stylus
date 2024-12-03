@@ -5,10 +5,7 @@ use alloc::vec::Vec;
 
 use alloy_primitives::{Address, FixedBytes, U256};
 use openzeppelin_stylus::{
-    token::erc1155::{
-        extensions::{Erc1155MetadataUri, Erc1155UriStorage, IErc1155Burnable},
-        Erc1155,
-    },
+    token::erc1155::{extensions::IErc1155Burnable, Erc1155},
     utils::introspection::erc165::IErc165,
 };
 use stylus_sdk::{
@@ -21,14 +18,11 @@ sol_storage! {
     struct Erc1155Example {
         #[borrow]
         Erc1155 erc1155;
-        #[borrow]
-        Erc1155MetadataUri metadata_uri;
-        Erc1155UriStorage uri_storage;
     }
 }
 
 #[public]
-#[inherit(Erc1155, Erc1155MetadataUri)]
+#[inherit(Erc1155)]
 impl Erc1155Example {
     pub fn mint(
         &mut self,
@@ -88,10 +82,5 @@ impl Erc1155Example {
 
     pub fn supports_interface(interface_id: FixedBytes<4>) -> bool {
         Erc1155::supports_interface(interface_id)
-            || Erc1155MetadataUri::supports_interface(interface_id)
-    }
-
-    pub fn uri(&self, token_id: U256) -> String {
-        self.uri_storage.uri(token_id, &self.metadata_uri)
     }
 }
